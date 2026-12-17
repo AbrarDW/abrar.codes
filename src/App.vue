@@ -64,26 +64,30 @@
       <!-- Projects -->
       <section id="projects" class="py-16 scroll-mt-20">
         <h2 class="font-mono text-ink-muted mb-8"><span class="text-accent" aria-hidden="true">$</span> <span v-scramble>ls ~/projects</span></h2>
-        <ul class="grid md:grid-cols-2 gap-5">
-          <li v-for="(project, i) in projects" :key="project.repo"
-              :class="{ 'md:col-span-2': i === 0 }"
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <li v-for="project in projects" :key="project.repo"
               class="flex flex-col rounded-xl border border-ink-border bg-ink-900 overflow-hidden hover:border-ink-muted transition-colors">
             <img :src="`/projects/${project.image.file}`" :alt="project.image.alt" :width="project.image.width" :height="project.image.height"
                  loading="lazy" decoding="async"
-                 :class="[i === 0 ? 'aspect-2/1' : 'aspect-16/10', project.image.whole ? 'object-contain p-5' : 'object-cover object-top']"
-                 class="w-full bg-ink-950 border-b border-ink-border">
-            <div class="flex flex-col flex-1 p-6 sm:p-7">
-              <h3 :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'" class="font-semibold">{{ project.name }}</h3>
-              <p class="mt-2 text-ink-soft leading-relaxed max-w-3xl">{{ project.description }}</p>
-              <p class="mt-4 font-mono text-xs text-syntax-string">{{ project.tags.join(' · ') }}</p>
-              <div class="flex gap-6 mt-auto pt-4 font-mono text-sm text-ink-soft">
+                 :class="project.image.whole ? 'object-contain p-4' : 'object-cover object-top'"
+                 class="w-full aspect-16/10 bg-ink-950 border-b border-ink-border">
+            <div class="flex flex-col flex-1 p-5">
+              <h3 class="text-lg font-semibold">{{ project.name }}</h3>
+              <p class="mt-1.5 text-sm text-ink-soft leading-relaxed">{{ project.description }}</p>
+              <p class="mt-3 font-mono text-xs text-syntax-string">{{ project.tags.join(' · ') }}</p>
+              <div class="flex gap-5 mt-auto pt-2 -mb-2 font-mono text-xs text-ink-soft">
                 <a :href="`${githubUrl}/${project.repo}`" target="_blank" rel="noopener" class="py-2 hover:text-accent transition-colors">source<span class="sr-only"> code for {{ project.name }}</span> <span aria-hidden="true">↗</span></a>
                 <a :href="`${githubUrl}/${project.repo}/releases/latest`" target="_blank" rel="noopener" class="py-2 hover:text-accent transition-colors">download <span class="sr-only">{{ project.name }}</span> <span aria-hidden="true">↗</span></a>
               </div>
             </div>
           </li>
+          <li class="flex">
+            <a :href="`${githubUrl}?tab=repositories`" target="_blank" rel="noopener"
+               class="flex flex-1 items-center justify-center min-h-32 rounded-xl border border-dashed border-ink-border font-mono text-sm text-ink-soft hover:border-accent hover:text-accent transition-colors">
+              all repos on github&nbsp;<span aria-hidden="true">↗</span>
+            </a>
+          </li>
         </ul>
-        <a :href="`${githubUrl}?tab=repositories`" target="_blank" rel="noopener" class="inline-block mt-6 py-2 font-mono text-sm text-ink-soft hover:text-accent transition-colors"><span class="text-accent" aria-hidden="true">→</span> all repos on github <span aria-hidden="true">↗</span></a>
       </section>
 
       <!-- Skills -->
@@ -191,15 +195,14 @@ const experience = [
 
 const githubUrl = 'https://github.com/AbrarDW'
 
-// The first project gets the full-width card. Images live in public/projects:
-// 2:1 for the first, 16:10 for the rest; `whole` fits an odd-shaped image without cropping.
+// Images live in public/projects at 16:10; `whole` fits an odd-shaped one without cropping.
 const projects = [
   {
     name: 'LPS',
     repo: 'LPS',
     description: 'Turns your home PC into a VPS host: run Ubuntu servers and deploy web apps on your own hardware, all from a web dashboard.',
     tags: ['Go', 'React', 'Docker'],
-    image: { file: 'lps.webp', width: 1920, height: 960, alt: 'LPS dashboard showing a running VPS and two deployed apps' },
+    image: { file: 'lps.webp', width: 1120, height: 700, alt: 'LPS dashboard showing a running VPS and two deployed apps' },
   },
   {
     name: 'res-watch',
