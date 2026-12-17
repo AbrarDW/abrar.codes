@@ -61,6 +61,31 @@
         </ol>
       </section>
 
+      <!-- Projects -->
+      <section id="projects" class="py-16 scroll-mt-20">
+        <h2 class="font-mono text-ink-muted mb-8"><span class="text-accent" aria-hidden="true">$</span> <span v-scramble>ls ~/projects</span></h2>
+        <ul class="grid md:grid-cols-2 gap-5">
+          <li v-for="(project, i) in projects" :key="project.repo"
+              :class="{ 'md:col-span-2': i === 0 }"
+              class="flex flex-col rounded-xl border border-ink-border bg-ink-900 overflow-hidden hover:border-ink-muted transition-colors">
+            <img :src="`/projects/${project.image.file}`" :alt="project.image.alt" :width="project.image.width" :height="project.image.height"
+                 loading="lazy" decoding="async"
+                 :class="[i === 0 ? 'aspect-2/1' : 'aspect-16/10', project.image.whole ? 'object-contain p-5' : 'object-cover object-top']"
+                 class="w-full bg-ink-950 border-b border-ink-border">
+            <div class="flex flex-col flex-1 p-6 sm:p-7">
+              <h3 :class="i === 0 ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'" class="font-semibold">{{ project.name }}</h3>
+              <p class="mt-2 text-ink-soft leading-relaxed max-w-3xl">{{ project.description }}</p>
+              <p class="mt-4 font-mono text-xs text-syntax-string">{{ project.tags.join(' · ') }}</p>
+              <div class="flex gap-6 mt-auto pt-4 font-mono text-sm text-ink-soft">
+                <a :href="`${githubUrl}/${project.repo}`" target="_blank" rel="noopener" class="py-2 hover:text-accent transition-colors">source<span class="sr-only"> code for {{ project.name }}</span> <span aria-hidden="true">↗</span></a>
+                <a :href="`${githubUrl}/${project.repo}/releases/latest`" target="_blank" rel="noopener" class="py-2 hover:text-accent transition-colors">download <span class="sr-only">{{ project.name }}</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </li>
+        </ul>
+        <a :href="`${githubUrl}?tab=repositories`" target="_blank" rel="noopener" class="inline-block mt-6 py-2 font-mono text-sm text-ink-soft hover:text-accent transition-colors"><span class="text-accent" aria-hidden="true">→</span> all repos on github <span aria-hidden="true">↗</span></a>
+      </section>
+
       <!-- Skills -->
       <section id="skills" class="py-16 scroll-mt-20">
         <p class="font-mono text-ink-muted mb-8"><span class="text-accent">$</span> <span v-scramble>cat stack.json</span></p>
@@ -101,6 +126,10 @@
             <a href="mailto:abrardw2@gmail.com"
                class="inline-flex items-center min-h-[48px] px-5 rounded-md border border-ink-border font-mono text-sm hover:border-accent hover:text-accent transition-colors">
               email
+            </a>
+            <a :href="githubUrl" target="_blank" rel="noopener"
+               class="inline-flex items-center min-h-[48px] px-5 rounded-md border border-ink-border font-mono text-sm hover:border-accent hover:text-accent transition-colors">
+              github
             </a>
             <a href="https://www.linkedin.com/in/abrardw/" target="_blank" rel="noopener"
                class="inline-flex items-center min-h-[48px] px-5 rounded-md border border-ink-border font-mono text-sm hover:border-accent hover:text-accent transition-colors">
@@ -146,6 +175,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 const navLinks = [
   { href: '#experience', label: './experience' },
+  { href: '#projects', label: './projects' },
   { href: '#skills', label: './stack' },
   { href: '#about', label: './about' },
   { href: '#contact', label: './contact' },
@@ -157,6 +187,48 @@ const experience = [
   { company: 'Aecor Digital', role: 'Senior Software Engineer', location: 'Vadodara, India', period: 'Mar 2020 → Dec 2021' },
   { company: 'Netweb Software Pvt Ltd', role: 'Software Engineer', location: 'Vadodara, India', period: 'Feb 2017 → Mar 2020' },
   { company: 'Pixel Perfection', role: 'Software Engineer', location: 'Vadodara, India', period: 'Aug 2015 → Aug 2016' },
+]
+
+const githubUrl = 'https://github.com/AbrarDW'
+
+// The first project gets the full-width card. Images live in public/projects:
+// 2:1 for the first, 16:10 for the rest; `whole` fits an odd-shaped image without cropping.
+const projects = [
+  {
+    name: 'LPS',
+    repo: 'LPS',
+    description: 'Turns your home PC into a VPS host: run Ubuntu servers and deploy web apps on your own hardware, all from a web dashboard.',
+    tags: ['Go', 'React', 'Docker'],
+    image: { file: 'lps.webp', width: 1920, height: 960, alt: 'LPS dashboard showing a running VPS and two deployed apps' },
+  },
+  {
+    name: 'res-watch',
+    repo: 'res-watch',
+    description: 'Live CPU, GPU, memory and disk use for every app and process, in 2D and 3D charts. Runs on Linux, macOS and Windows.',
+    tags: ['Go', 'WebSocket', 'ECharts'],
+    image: { file: 'res-watch.webp', width: 1120, height: 700, alt: 'res-watch charting CPU, memory and disk use for selected processes' },
+  },
+  {
+    name: 'Afterboot',
+    repo: 'afterboot',
+    description: 'Reopens your apps after a Windows 11 restart and puts their windows back where they were.',
+    tags: ['Go', 'Wails', 'Vue'],
+    image: { file: 'afterboot.webp', width: 1120, height: 700, alt: 'Afterboot showing a map of saved windows across two screens' },
+  },
+  {
+    name: 'wdgt',
+    repo: 'wdgt',
+    description: 'A tiny always-on-top CPU, GPU, RAM and battery monitor for Windows 11.',
+    tags: ['Go', 'Win32'],
+    image: { file: 'wdgt.webp', width: 600, height: 719, whole: true, alt: 'wdgt panel with CPU, GPU, RAM and battery readings' },
+  },
+  {
+    name: 'Windows Disk Peek',
+    repo: 'windows-disk-peek',
+    description: 'Shows what’s filling up your drives in a private, offline report.',
+    tags: ['C#', 'HTML'],
+    image: { file: 'windows-disk-peek.webp', width: 1120, height: 700, alt: 'Windows Disk Peek report showing used space per drive and by file type' },
+  },
 ]
 
 const skillCategories = [
